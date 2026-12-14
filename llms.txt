@@ -26,7 +26,15 @@
 
 ## Blog « Le saviez-vous ? »
 
-Décryptages courts des actualités comptables, fiscales et sociales : [index des articles](https://www.cem-expertcomptable.fr/blog/). Sujets couverts : LMNP, facturation électronique, SMIC, PASS, CSG, frais de repas, CSE, holding, intégration fiscale, SARL/SAS, partage de la valeur, DAS2, plus-values immobilières, calendrier fiscal…
+Décryptages courts des actualités comptables, fiscales et sociales : [index des articles](https://www.cem-expertcomptable.fr/blog/). Sujets couverts : LMNP, facturation électronique, SMIC, PASS, CSG, frais de repas, CSE, holding, intégration fiscale, SARL/SAS, partage de la valeur, DAS2, plus-values immobilières, calendrier fiscal, fin du régime simplifié de TVA, code APE (NAF 2025), prime de partage de la valeur, dons familiaux pour un logement…
+
+## Actualités de fin 2026
+
+- [Fin du régime simplifié de TVA au 1er janvier 2027](https://www.cem-expertcomptable.fr/blog/fin-regime-simplifie-tva-2027.html) : CA3 trimestrielle jusqu'à 1 M€ de chiffre d'affaires, mensuelle au-delà, bascule automatique.
+- [Code APE et NAF 2025](https://www.cem-expertcomptable.fr/blog/code-ape-naf-2025.html) : nouveau code pour toutes les entreprises au 1er janvier 2027, vérification sur sirene.gouv.fr.
+- [Prime de partage de la valeur 2026](https://www.cem-expertcomptable.fr/blog/prime-partage-valeur-2026.html) : exonération complète pour les moins de 50 salariés jusqu'au 31 décembre 2026.
+- [Don pour un logement](https://www.cem-expertcomptable.fr/blog/don-logement-exoneration-2026.html) : jusqu'à 100 000 € sans droits pour un logement neuf ou une rénovation énergétique, jusqu'au 31 décembre 2026.
+- [SMIC 2026](https://www.cem-expertcomptable.fr/blog/revalorisation-smic-2026.html) : 12,51 € brut de l'heure depuis le 1er décembre 2026.
 
 ## Recrutement
 
