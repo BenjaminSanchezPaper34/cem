@@ -181,11 +181,21 @@ def main():
     card = ('<a href="/blog/%s.html" class="cem-card sr"><span class="tag">%s</span><h3>%s</h3><p>%s</p>'
             '<span class="arrow">Lire l\'article →</span></a>') % (
             slug, html.escape(a.categorie, quote=False), html.escape(a.titre, quote=False), html.escape(lead, quote=False))
-    anchor = 'Ouvrir le simulateur →</span></a>'
-    if anchor in idx:
-        idx = idx.replace(anchor, anchor + card, 1)
+    # Range la carte en tête de sa rubrique (sections par catégorie, cf. scripts/blog_rubriques.py)
+    sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+    from blog_rubriques import rubrique
+    cible = '<div class="cem-cards" data-rubrique="%s">' % rubrique(a.categorie)
+    if cible in idx:
+        idx = idx.replace(cible, cible + card, 1)
     else:
-        idx = idx.replace('<div class="cem-cards">', '<div class="cem-cards">' + card, 1)
+        idx = idx.replace('<div class="cem-cards" data-rubrique="entreprise">', '<div class="cem-cards" data-rubrique="entreprise">' + card, 1)
+    # met à jour le compteur du sommaire
+    import re as _re
+    def _compte(m):
+        slug = m.group(1)
+        n = idx.count('<div class="cem-cards" data-rubrique="%s">' % slug) and len(_re.findall(r'class="cem-card[^"]*"', idx.split('data-rubrique="%s">' % slug)[1].split('</section>')[0]))
+        return '<a href="#%s">%s <span>%d</span></a>' % (slug, m.group(2), n)
+    idx = _re.sub(r'<a href="#([a-z]+)">([^<]+) <span>\d+</span></a>', _compte, idx)
     open('blog/index.html', 'w', encoding='utf-8').write(idx)
     print('✓ carte ajoutée en tête de /blog/')
 
