@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Générateur d'article de blog CEM — transforme un texte (post Instagram/LinkedIn/
+Générateur d'article de blog CEM : transforme un texte (post Instagram/LinkedIn/
 Facebook) en article SEO complet, référencé et intégré au site.
 
 Ce qu'il fait automatiquement :
@@ -92,11 +92,11 @@ def md_to_html(src):
 TEMPLATE = '''<!DOCTYPE html>
 <html lang="fr-FR">
 <head>
-<title>{titre_esc} — Le saviez-vous ? CEM</title>
+<title>{titre_esc} | Le saviez-vous ? CEM</title>
 <meta name="description" content="{desc_esc}">
 <link rel="canonical" content-type="text/html" href="{url}">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="shortcut icon" href="/images/a-gabarit-favicon.ico"><link rel="icon" type="image/svg+xml" href="/images/favicon.svg"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0b1d3a"><link rel="stylesheet" href="/css/sub.css"><link rel="stylesheet" href="/css/premium.css"><script src="/scripts/premium.js" defer></script>
-<meta property="og:title" content="{titre_esc} — Le saviez-vous ? CEM">
+<meta property="og:title" content="{titre_esc} | Le saviez-vous ? CEM">
 <meta property="og:description" content="{desc_esc}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{url}">
@@ -124,7 +124,7 @@ TEMPLATE = '''<!DOCTYPE html>
       {corps}
 
       <h2>Besoin d'un conseil personnalisé ?</h2>
-      <p><a href="/#contact">Parlons de votre situation</a> — l'équipe CEM vous accompagne à Agde et Paris.</p>
+      <p><a href="/#contact">Parlons de votre situation</a> : l'équipe CEM vous accompagne à Agde et Paris.</p>
 
     <div style="margin-top:48px;padding-top:24px;border-top:1px solid #e3e7ef;"><p><a href="/blog/">← Retour au blog</a></p></div>
   </div></article>
@@ -176,26 +176,23 @@ def main():
     open(path, 'w', encoding='utf-8').write(page)
     print('✓ %s créé' % path)
 
-    # Carte en tête du blog (après la carte outil "simulateur")
-    idx = open('blog/index.html', encoding='utf-8').read()
-    card = ('<a href="/blog/%s.html" class="cem-card sr"><span class="tag">%s</span><h3>%s</h3><p>%s</p>'
-            '<span class="arrow">Lire l\'article →</span></a>') % (
-            slug, html.escape(a.categorie, quote=False), html.escape(a.titre, quote=False), html.escape(lead, quote=False))
-    # Range la carte en tête de sa rubrique (sections par catégorie, cf. scripts/blog_rubriques.py)
+    # Carte rangée en tête de sa rubrique (sections + filtres, cf. scripts/blog_rubriques.py et scripts/blog-filtres.js)
+    import re as _re
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
     from blog_rubriques import rubrique
-    cible = '<div class="cem-cards" data-rubrique="%s">' % rubrique(a.categorie)
-    if cible in idx:
-        idx = idx.replace(cible, cible + card, 1)
-    else:
-        idx = idx.replace('<div class="cem-cards" data-rubrique="entreprise">', '<div class="cem-cards" data-rubrique="entreprise">' + card, 1)
-    # met à jour le compteur du sommaire
-    import re as _re
+    rub = rubrique(a.categorie)
+    idx = open('blog/index.html', encoding='utf-8').read()
+    card = ('<a href="/blog/%s.html" class="cem-card sr" data-date="%s" data-rubrique="%s"><span class="tag">%s</span><h3>%s</h3><p>%s</p>'
+            '<span class="arrow">Lire l\'article →</span></a>') % (
+            slug, date, rub, html.escape(a.categorie, quote=False), html.escape(a.titre, quote=False), html.escape(lead, quote=False))
+    grille = '<div class="cem-cards" data-rubrique="%s">'
+    idx = idx.replace(grille % rub, grille % rub + card, 1)
+    # compteurs des boutons de filtre
     def _compte(m):
-        slug = m.group(1)
-        n = idx.count('<div class="cem-cards" data-rubrique="%s">' % slug) and len(_re.findall(r'class="cem-card[^"]*"', idx.split('data-rubrique="%s">' % slug)[1].split('</section>')[0]))
-        return '<a href="#%s">%s <span>%d</span></a>' % (slug, m.group(2), n)
-    idx = _re.sub(r'<a href="#([a-z]+)">([^<]+) <span>\d+</span></a>', _compte, idx)
+        bloc = idx.split(grille % m.group(1))[1].split('</section>')[0]
+        n = len(_re.findall(r'class="cem-card[^"]*"', bloc))
+        return '<button type="button" data-filtre="%s" aria-pressed="false">%s <span>%d</span></button>' % (m.group(1), m.group(2), n)
+    idx = _re.sub(r'<button type="button" data-filtre="([a-z]+)" aria-pressed="false">([^<]+) <span>\d+</span></button>', _compte, idx)
     open('blog/index.html', 'w', encoding='utf-8').write(idx)
     print('✓ carte ajoutée en tête de /blog/')
 

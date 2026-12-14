@@ -1,4 +1,4 @@
-# CEM - Conseil Expertise Management — www.cem-expertcomptable.fr
+# CEM, Conseil Expertise Management : www.cem-expertcomptable.fr
 # Description du site pour les IA : https://www.cem-expertcomptable.fr/llms.txt
 
 User-agent: *
