@@ -111,7 +111,7 @@ TEMPLATE = '''<!DOCTYPE html>
 <main id="main">
   <section class="cem-hero">
     <div class="wrap">
-      <p class="crumbs"><a href="/">Accueil</a> / <a href="/blog/">Blog</a> / {cat_esc}</p>
+      <p class="crumbs"><a href="/">Accueil</a> / <a href="/blog">Blog</a> / {cat_esc}</p>
       <span class="eyebrow">Le saviez-vous ?</span>
       <h1>{titre_esc}</h1>
       <p class="lead">{lead_esc}</p>
@@ -126,7 +126,7 @@ TEMPLATE = '''<!DOCTYPE html>
       <h2>Besoin d'un conseil personnalisé ?</h2>
       <p><a href="/#contact">Parlons de votre situation</a> : l'équipe CEM vous accompagne à Agde et Paris.</p>
 
-    <div style="margin-top:48px;padding-top:24px;border-top:1px solid #e3e7ef;"><p><a href="/blog/">← Retour au blog</a></p></div>
+    <div style="margin-top:48px;padding-top:24px;border-top:1px solid #e3e7ef;"><p><a href="/blog">← Retour au blog</a></p></div>
   </div></article>
   </section>
 </main>
@@ -151,7 +151,7 @@ def main():
     date = a.date or datetime.date.today().isoformat()
     lead = a.lead or a.description
     path = 'blog/%s.html' % slug
-    url = '%s/blog/%s.html' % (SITE, slug)
+    url = '%s/blog/%s' % (SITE, slug)
     if os.path.exists(path):
         sys.exit('ERREUR: %s existe déjà (utilisez --slug pour en choisir un autre).' % path)
 
@@ -182,7 +182,7 @@ def main():
     from blog_rubriques import rubrique
     rub = rubrique(a.categorie)
     idx = open('blog/index.html', encoding='utf-8').read()
-    card = ('<a href="/blog/%s.html" class="cem-card sr" data-date="%s" data-rubrique="%s"><span class="tag">%s</span><h3>%s</h3><p>%s</p>'
+    card = ('<a href="/blog/%s" class="cem-card sr" data-date="%s" data-rubrique="%s"><span class="tag">%s</span><h3>%s</h3><p>%s</p>'
             '<span class="arrow">Lire l\'article →</span></a>') % (
             slug, date, rub, html.escape(a.categorie, quote=False), html.escape(a.titre, quote=False), html.escape(lead, quote=False))
     grille = '<div class="cem-cards" data-rubrique="%s">'
@@ -199,7 +199,7 @@ def main():
     # Sitemap
     sm = open('sitemap.xml', encoding='utf-8').read()
     if url not in sm:
-        blog_line = '<url><loc>%s/blog/</loc>' % SITE
+        blog_line = '<url><loc>%s/blog</loc>' % SITE
         entry = '  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>yearly</changefreq><priority>0.7</priority></url>\n' % (url, date)
         i = sm.find(blog_line)
         i = sm.find('\n', i) + 1 if i > -1 else sm.find('</urlset>')

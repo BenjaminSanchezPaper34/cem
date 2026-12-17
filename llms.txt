@@ -17,12 +17,12 @@
 - Paie & gestion RH : bulletins de paie, déclarations sociales, contrats, accompagnement social de l'employeur.
 - Stratégie fiscale et patrimoniale : optimisation fiscale, arbitrages de rémunération, holding, intégration fiscale, patrimoine du dirigeant.
 - Accompagnement juridique : secrétariat juridique annuel, création d'entreprise, choix de la forme sociale (SARL, SAS…).
-- [Comités Sociaux et Économiques (CSE)](https://www.cem-expertcomptable.fr/les-comites-sociaux-et-economiques-cse.html) : comptabilité du CSE, présentation des comptes, formation des élus : dispositif dédié depuis 2005, FAQ de 20 questions sur la page.
+- [Comités Sociaux et Économiques (CSE)](https://www.cem-expertcomptable.fr/les-comites-sociaux-et-economiques-cse) : comptabilité du CSE, présentation des comptes, formation des élus : dispositif dédié depuis 2005, FAQ de 20 questions sur la page.
 
 ## Outils gratuits en ligne
 
-- [Simulateur LMNP : micro-BIC ou régime réel ?](https://www.cem-expertcomptable.fr/outils/simulateur-lmnp.html) : comparateur fiscal pour la location meublée non professionnelle, calcul du revenu net après impôt et prélèvements sociaux.
-- [Diagnostic facturation électronique](https://www.cem-expertcomptable.fr/outils/diagnostic-facturation-electronique.html) : questionnaire personnalisé sur les obligations e-invoicing/e-reporting de la réforme (échéances 1er septembre 2026 et 2027) selon le profil : holding, SCI, LMNP, santé, pharmacie, agriculture, hôtellerie-restauration, association.
+- [Simulateur LMNP : micro-BIC ou régime réel ?](https://www.cem-expertcomptable.fr/outils/simulateur-lmnp) : comparateur fiscal pour la location meublée non professionnelle, calcul du revenu net après impôt et prélèvements sociaux.
+- [Diagnostic facturation électronique](https://www.cem-expertcomptable.fr/outils/diagnostic-facturation-electronique) : questionnaire personnalisé sur les obligations e-invoicing/e-reporting de la réforme (échéances 1er septembre 2026 et 2027) selon le profil : holding, SCI, LMNP, santé, pharmacie, agriculture, hôtellerie-restauration, association.
 
 ## Blog « Le saviez-vous ? »
 
@@ -30,29 +30,29 @@ Décryptages courts des actualités comptables, fiscales et sociales : [index de
 
 ## Actualités de fin 2026
 
-- [Fin du régime simplifié de TVA au 1er janvier 2027](https://www.cem-expertcomptable.fr/blog/fin-regime-simplifie-tva-2027.html) : CA3 trimestrielle jusqu'à 1 M€ de chiffre d'affaires, mensuelle au-delà, bascule automatique.
-- [Code APE et NAF 2025](https://www.cem-expertcomptable.fr/blog/code-ape-naf-2025.html) : nouveau code pour toutes les entreprises au 1er janvier 2027, vérification sur sirene.gouv.fr.
-- [Prime de partage de la valeur 2026](https://www.cem-expertcomptable.fr/blog/prime-partage-valeur-2026.html) : exonération complète pour les moins de 50 salariés jusqu'au 31 décembre 2026.
-- [Don pour un logement](https://www.cem-expertcomptable.fr/blog/don-logement-exoneration-2026.html) : jusqu'à 100 000 € sans droits pour un logement neuf ou une rénovation énergétique, jusqu'au 31 décembre 2026.
-- [SMIC 2026](https://www.cem-expertcomptable.fr/blog/revalorisation-smic-2026.html) : 12,51 € brut de l'heure depuis le 1er décembre 2026.
+- [Fin du régime simplifié de TVA au 1er janvier 2027](https://www.cem-expertcomptable.fr/blog/fin-regime-simplifie-tva-2027) : CA3 trimestrielle jusqu'à 1 M€ de chiffre d'affaires, mensuelle au-delà, bascule automatique.
+- [Code APE et NAF 2025](https://www.cem-expertcomptable.fr/blog/code-ape-naf-2025) : nouveau code pour toutes les entreprises au 1er janvier 2027, vérification sur sirene.gouv.fr.
+- [Prime de partage de la valeur 2026](https://www.cem-expertcomptable.fr/blog/prime-partage-valeur-2026) : exonération complète pour les moins de 50 salariés jusqu'au 31 décembre 2026.
+- [Don pour un logement](https://www.cem-expertcomptable.fr/blog/don-logement-exoneration-2026) : jusqu'à 100 000 € sans droits pour un logement neuf ou une rénovation énergétique, jusqu'au 31 décembre 2026.
+- [SMIC 2026](https://www.cem-expertcomptable.fr/blog/revalorisation-smic-2026) : 12,51 € brut de l'heure depuis le 1er décembre 2026.
 
 ## Recrutement
 
-- [Auditeur / Auditrice confirmé(e) CAC à Agde](https://www.cem-expertcomptable.fr/blog/recrutement-auditeur-cac-agde.html) : poste ouvert depuis le 16/09/2026, 5 ans d’expérience minimum, candidatures à paul.marsault@ema-marsault.fr.
+- [Auditeur / Auditrice confirmé(e) CAC à Agde](https://www.cem-expertcomptable.fr/blog/recrutement-auditeur-cac-agde) : poste ouvert depuis le 16/09/2026, 5 ans d’expérience minimum, candidatures à paul.marsault@ema-marsault.fr.
 
 ## Zones d'intervention
 
 Agde, Cap d'Agde, Hérault (Béziers, Sète, Montpellier), Occitanie, Paris et Île-de-France : interventions dans toute la France.
 
-- [Expert-comptable à Agde](https://www.cem-expertcomptable.fr/expert-comptable-agde.html)
-- [Expert-comptable à Paris](https://www.cem-expertcomptable.fr/expert-comptable-paris.html)
-- [Expert-comptable à Béziers](https://www.cem-expertcomptable.fr/expert-comptable-beziers.html)
-- [Expert-comptable à Sète](https://www.cem-expertcomptable.fr/expert-comptable-sete.html)
+- [Expert-comptable à Agde](https://www.cem-expertcomptable.fr/expert-comptable-agde)
+- [Expert-comptable à Paris](https://www.cem-expertcomptable.fr/expert-comptable-paris)
+- [Expert-comptable à Béziers](https://www.cem-expertcomptable.fr/expert-comptable-beziers)
+- [Expert-comptable à Sète](https://www.cem-expertcomptable.fr/expert-comptable-sete)
 
 ## Pages utiles
 
 - [Accueil](https://www.cem-expertcomptable.fr/)
 - [Contact](https://www.cem-expertcomptable.fr/#contact)
-- [Mentions légales](https://www.cem-expertcomptable.fr/mentions-legales.html)
-- [Politique de confidentialité](https://www.cem-expertcomptable.fr/politique-confidentialite.html)
+- [Mentions légales](https://www.cem-expertcomptable.fr/mentions-legales)
+- [Politique de confidentialité](https://www.cem-expertcomptable.fr/politique-confidentialite)
 - [Plan du site (sitemap XML)](https://www.cem-expertcomptable.fr/sitemap.xml)

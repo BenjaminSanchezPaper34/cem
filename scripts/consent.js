@@ -59,7 +59,7 @@
     panneau.setAttribute('aria-label', 'Préférences de confidentialité');
     var html = '<p class="cem-prefs-titre">Préférences de confidentialité</p>' +
       '<p class="cem-prefs-txt">Ces services externes enrichissent le site et peuvent déposer des cookies. ' +
-      'Vous pouvez les désactiver à tout moment. <a href="/politique-confidentialite.html">En savoir plus</a></p><ul>';
+      'Vous pouvez les désactiver à tout moment. <a href="/politique-confidentialite">En savoir plus</a></p><ul>';
     Object.keys(SERVICES).forEach(function (s) {
       html += '<li><span>' + SERVICES[s] + '</span>' +
         '<button type="button" role="switch" data-service="' + s + '" aria-label="Activer ou désactiver : ' + SERVICES[s] + '"><span></span></button></li>';

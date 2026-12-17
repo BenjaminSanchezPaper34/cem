@@ -16,7 +16,7 @@
   </div>
   <div class="cem-foot-bar">
     <div class="wrap">
-      <nav aria-label="Liens utiles"><a href="/outils/simulateur-lmnp.html">Simulateur LMNP</a><a href="/blog/">Blog</a><a href="/mentions-legales.html">Mentions légales</a><a href="/politique-confidentialite.html">Politique de confidentialité</a><a href="#preferences" class="cem-prefs-link">Préférences de confidentialité</a></nav>
+      <nav aria-label="Liens utiles"><a href="/outils/simulateur-lmnp">Simulateur LMNP</a><a href="/blog">Blog</a><a href="/mentions-legales">Mentions légales</a><a href="/politique-confidentialite">Politique de confidentialité</a><a href="#preferences" class="cem-prefs-link">Préférences de confidentialité</a></nav>
       <span>CEM © 2026. Tous droits réservés</span>
     </div>
   </div>
