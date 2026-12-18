@@ -14,17 +14,18 @@
 .acc-wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 
 /* ---------- HERO vidéo ---------- */
-.acc-hero { position: relative; min-height: 100svh; overflow: hidden; background: #1D1D1F; }
+/* Le bandeau d'annonce (--cem-topbar) est déduit : bandeau + vidéo = un écran, le texte reste visible */
+.acc-hero { position: relative; min-height: max(520px, calc(100svh - var(--cem-topbar, 0px))); overflow: hidden; background: #1D1D1F; }
 .acc-hero video {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; z-index: 0;
 }
 .acc-hero::after {
   content: ""; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(180deg, rgba(29,29,31,.30) 0%, rgba(29,29,31,0) 35%, rgba(29,29,31,0) 55%, rgba(29,29,31,.62) 100%);
+  background: linear-gradient(180deg, rgba(29,29,31,.30) 0%, rgba(29,29,31,.12) 30%, rgba(29,29,31,.42) 60%, rgba(29,29,31,.62) 100%);
 }
 .acc-hero .acc-hero-text {
-  position: absolute; left: 0; right: 0; bottom: clamp(48px, 9vh, 96px); z-index: 2;
+  position: absolute; left: 0; right: 0; bottom: clamp(96px, 18svh, 200px); z-index: 2;
 }
 .acc-hero h1 {
   margin: 0 0 14px; color: #fff; font-weight: 600;
