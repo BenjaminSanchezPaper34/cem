@@ -490,3 +490,10 @@ html.off-chatbot .cem-chatbot, html.off-chatbot .cem-chat-fab { display: none !i
   .blog-tri select { flex: 1 1 auto; min-width: 0; width: 100%; max-width: 100%; }
   .blog-rubrique { margin-top: 44px; }
 }
+
+/* Pages locales dans le pied de page (maillage interne : sans ces liens, Google ne les explore pas) */
+.cem-foot .cem-foot-villes { padding: 0 0 22px; }
+.cem-foot .cem-foot-villes nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+.cem-foot .cem-foot-villes a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; color: rgba(255,255,255,.8); text-decoration: none; }
+.cem-foot .cem-foot-villes a:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 760px) { .cem-foot .cem-foot-villes nav { display: grid; grid-template-columns: 1fr; gap: 0; } }
