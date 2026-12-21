@@ -497,3 +497,12 @@ html.off-chatbot .cem-chatbot, html.off-chatbot .cem-chat-fab { display: none !i
 .cem-foot .cem-foot-villes a { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; color: rgba(255,255,255,.8); text-decoration: none; }
 .cem-foot .cem-foot-villes a:hover { color: #fff; text-decoration: underline; }
 @media (max-width: 760px) { .cem-foot .cem-foot-villes nav { display: grid; grid-template-columns: 1fr; gap: 0; } }
+
+/* « À lire aussi » en bas des articles (scripts/a_lire_aussi.py) */
+.cem-lire-aussi { margin-top: 48px; }
+.cem-lire-aussi h2 { margin: 0 0 8px; }
+article.cem-article .cem-lire-aussi ul { list-style: none; margin: 0; padding: 0; }
+article.cem-article .cem-lire-aussi li { margin: 0; padding: 0; border-top: 1px solid #e3e7ef; }
+article.cem-article .cem-lire-aussi li::before { content: none; }
+.cem-lire-aussi a { display: block; padding: 14px 0; line-height: 1.45; font-weight: 600; text-decoration: none; }
+.cem-lire-aussi a:hover { text-decoration: underline; }

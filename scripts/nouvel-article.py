@@ -207,6 +207,9 @@ def main():
         open('sitemap.xml', 'w', encoding='utf-8').write(sm)
         print('✓ sitemap.xml mis à jour')
 
+    # Liens « À lire aussi » (dans les deux sens)
+    subprocess.run([sys.executable, 'scripts/a_lire_aussi.py'], check=True)
+
     # Header/footer partagés
     subprocess.run([sys.executable, 'scripts/sync-chrome.py'], check=True)
     print('\nArticle prêt : %s' % url)
