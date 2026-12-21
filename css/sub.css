@@ -292,7 +292,7 @@ a:hover { color: var(--cem-navy); }
   margin: 56px 0 0;
 }
 .cem-cta h2 { color: #fff; margin: 0 0 6px; font-size: 1.6rem; }
-.cem-cta p { margin: 0; opacity: .8; }
+.cem-cta p, .cem-content .cem-cta p { margin: 0; opacity: .85; color: #fff; }
 .cem-cta a {
   background: #fff; color: var(--cem-navy);
   padding: 14px 28px; border-radius: 999px;
