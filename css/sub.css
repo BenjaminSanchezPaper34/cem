@@ -1,6 +1,7 @@
 /* Pages internes CEM — layout premium partagé (404, pages locales, mentions légales, blog) */
 
 :root {
+  color-scheme: light only; /* le navigateur ne repeint pas le site en sombre */
   --cem-navy:  #0b1d3a;
   --cem-blue:  #04529e;
   --cem-ink:   #111828;
@@ -317,7 +318,7 @@ a:hover { color: var(--cem-navy); }
 .cem-foot-socials a { display: inline-flex; opacity: .92; transition: opacity .2s, transform .25s var(--cem-ease); }
 .cem-foot-socials a:hover { opacity: 1; transform: translateY(-2px); }
 .cem-foot-socials svg { width: 22px; height: 22px; fill: #fff; }
-.cem-foot-paper { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,.7); font-size: .8rem; }
+.cem-foot-paper { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: .8rem; }
 .cem-foot-paper img { height: 12px; width: auto; }
 .cem-foot-paper:hover { color: #fff; }
 .cem-foot-contact { text-align: right; }

@@ -46,6 +46,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 SITE = "https://www.cem-expertcomptable.fr"
 
+def date_fr(d):
+    """2026-12-22 -> 22 décembre 2026"""
+    mois = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
+    a, m, j = map(int, d.split('-'))
+    return '%s %s %d' % ('1er' if j == 1 else j, mois[m - 1], a)
+
+
 def slugify(t):
     t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode()
     t = re.sub(r"[^a-zA-Z0-9]+", "-", t).strip('-').lower()
@@ -92,16 +99,16 @@ def md_to_html(src):
 TEMPLATE = '''<!DOCTYPE html>
 <html lang="fr-FR">
 <head>
-<title>{titre_esc} | Le saviez-vous ? CEM</title>
+<title>{titre_esc} | CEM</title>
 <meta name="description" content="{desc_esc}">
 <link rel="canonical" content-type="text/html" href="{url}">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="shortcut icon" href="/images/a-gabarit-favicon.ico"><link rel="icon" type="image/svg+xml" href="/images/favicon.svg"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0b1d3a"><link rel="stylesheet" href="/css/sub.css"><link rel="stylesheet" href="/css/premium.css"><script src="/scripts/premium.js" defer></script>
-<meta property="og:title" content="{titre_esc} | Le saviez-vous ? CEM">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="shortcut icon" href="/images/a-gabarit-favicon.ico"><link rel="icon" type="image/svg+xml" href="/images/favicon.svg"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0b1d3a"><link rel="stylesheet" href="/css/sub.css"><link rel="stylesheet" href="/css/premium.css"><script src="/scripts/premium.js" defer></script>
+<meta property="og:title" content="{titre_esc} | CEM">
 <meta property="og:description" content="{desc_esc}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:image" content="{site}/images/logo-blanc-cem.svg">
+<meta property="og:image" content="{site}/images/partage-cem.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Article","headline":"{titre_json}","description":"{desc_json}","datePublished":"{date}","dateModified":"{date}","author":{{"@type":"Organization","name":"CEM Expert-comptable","url":"{site}/"}},"publisher":{{"@type":"Organization","name":"CEM","logo":{{"@type":"ImageObject","url":"{site}/images/logo-blanc-cem.svg"}}}},"mainEntityOfPage":"{url}","inLanguage":"fr-FR","articleSection":"{cat_json}"}}</script>
 </head>
@@ -119,7 +126,7 @@ TEMPLATE = '''<!DOCTYPE html>
   </section>
   <section class="cem-content">
     <article class="cem-article"><div class="wrap-narrow">
-    <div class="meta"><span class="tag">{cat_esc}</span><time datetime="{date}">{date}</time></div>
+    <div class="meta"><span class="tag">{cat_esc}</span><time datetime="{date}">{date_fr}</time></div>
 {essentiel}
       {corps}
 
@@ -171,7 +178,7 @@ def main():
         titre_esc=html.escape(a.titre, quote=False), desc_esc=html.escape(a.description, quote=True),
         lead_esc=html.escape(lead, quote=False), cat_esc=html.escape(a.categorie, quote=False),
         titre_json=j(a.titre), desc_json=j(a.description), cat_json=j(a.categorie),
-        date=date, url=url, site=SITE, corps=md_to_html(src), essentiel=essentiel,
+        date=date, date_fr=date_fr(date), url=url, site=SITE, corps=md_to_html(src), essentiel=essentiel,
     ).replace('<link rel="canonical" content-type="text/html" href=', '<link rel="canonical" href=')
     open(path, 'w', encoding='utf-8').write(page)
     print('✓ %s créé' % path)
