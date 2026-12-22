@@ -262,7 +262,7 @@ a:hover { color: var(--cem-navy); }
 
 /* Key-fact / "Le saviez-vous" */
 .cem-fact {
-  background: var(--cem-bg-2); border-left: 4px solid var(--cem-blue);
+  background: var(--cem-bg-2);
   padding: 20px 24px; border-radius: 8px; margin: 28px 0;
 }
 .cem-fact .label {
@@ -273,7 +273,7 @@ a:hover { color: var(--cem-navy); }
 
 /* « L'essentiel » — réponse à la question du titre en 3 puces (GEO : passage cité par les IA) */
 .cem-essentiel {
-  background: var(--cem-bg-2); border: 1px solid rgba(37,81,155,.18); border-left: 4px solid var(--cem-blue);
+  background: var(--cem-bg-2); border: 1px solid var(--cem-line);
   padding: 22px 26px; border-radius: 8px; margin: 8px 0 32px;
 }
 .cem-essentiel .label {

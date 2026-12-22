@@ -6,9 +6,8 @@
 
 html { scroll-behavior: smooth; }
 
-/* Body fade-in au chargement */
-body { opacity: 0; transition: opacity .6s var(--cem-ease); }
-body.cem-loaded { opacity: 1; }
+/* Page visible dès le premier rendu. Ne jamais masquer body en attendant le JS :
+   la page restait blanche jusqu'à l'événement load (Lighthouse : NO_FCP). */
 
 /* View Transitions API — fade doux entre pages */
 ::view-transition-old(root),
