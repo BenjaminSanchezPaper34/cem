@@ -8,9 +8,9 @@
    Source de vérité du style : identique à sub.css.
    ============================================================ */
 :root{ --cem-navy:#0b1d3a; --cem-blue:#04529e; --cem-muted:#4a5568; --cem-line:#e3e7ef; --cem-bg-2:#f4f6fb; --cem-ease:cubic-bezier(0.22,1,0.36,1); }
-@font-face{font-family:'SF Pro Display';src:url('/fonts/sf-pro-display-regular-webfont.woff') format('woff');font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'SF Pro Display';src:url('/fonts/sf-pro-display-medium-webfont.woff') format('woff');font-weight:500;font-style:normal;font-display:swap;}
-@font-face{font-family:'SF Pro Display';src:url('/fonts/sf-pro-display-bold-webfont.woff') format('woff');font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:'SF Pro Display';src:url('/fonts/inter-latin-variable.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'SF Pro Display';src:url('/fonts/inter-latin-variable.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:'SF Pro Display';src:url('/fonts/inter-latin-variable.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
 .cem-nav, .cem-nav *, .cem-foot, .cem-foot *, .cem-foot-bar, .cem-foot-bar * { box-sizing:border-box; }
 .cem-nav, .cem-foot, .cem-foot-bar { font-family:'SF Pro Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 .wrap{ max-width:1120px; margin:0 auto; padding:0 24px; }

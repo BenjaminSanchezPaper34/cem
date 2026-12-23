@@ -2,7 +2,7 @@
 <html lang="fr-FR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script><link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-variable.woff2" crossorigin>
 <meta name="robots" content="index, follow, max-image-preview:large">
 <title>Facturation électronique 2026 : vos obligations ? | Diagnostic CEM</title>
 <meta name="description" content="Diagnostic gratuit de vos obligations en facturation électronique (réforme 2026-2027). Quelques questions sur votre structure (holding, SCI, LMNP, santé, agriculture…) et obtenez vos échéances. Par CEM, expert-comptable à Agde &amp; Paris.">
@@ -41,17 +41,17 @@
 <style>
   /* ============================================================
      Diagnostic facturation électronique — restylé à la charte CEM
-     (police SF Pro du site, bleu CEM). Scopé sous .fe-diag pour ne
+     (police du site, bleu CEM). Scopé sous .fe-diag pour ne
      pas affecter le reste de la page.
      ============================================================ */
   .fe-diag{
-    --paper:#f4f6fb; --paper-2:#e9eef5; --card:#fff;
-    --ink:#1d1d1f; --ink-soft:#4a5568;
+    --paper:var(--outil-fond,#f4f6fb); --paper-2:var(--outil-fond2,#e9eef5); --card:var(--outil-carte,#fff);
+    --ink:var(--outil-encre,#1d1d1f); --ink-soft:var(--outil-doux,#4a5568);
     --petrol:#0b1d3a; --petrol-deep:#081526;
     --amber:#04529e; --amber-soft:#8fb9e0;
-    --line:#e3e7ef; --green:#2e7d5b; --warn:#c98a3a; --red:#b4452f;
+    --line:var(--outil-trait,#e3e7ef); --green:var(--outil-vert,#2e7d5b); --warn:var(--outil-ambre,#c98a3a); --red:var(--outil-rouge,#b4452f);
     --shadow:0 1px 0 rgba(11,29,58,.04),0 18px 40px -28px rgba(11,29,58,.45);
-    --display:'SF Pro Display',-apple-system,BlinkMacSystemFont,sans-serif;
+    --display:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
     max-width:780px; margin:0 auto; color:var(--ink);
   }
   .fe-diag *{box-sizing:border-box}
@@ -63,23 +63,23 @@
   .fe-diag .q-count{font-size:.82rem;font-weight:600;color:var(--ink-soft);flex:none}
 
   .fe-diag .q-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,34px);box-shadow:var(--shadow)}
-  .fe-diag .q-eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:8px}
-  .fe-diag .q-question{font-size:clamp(1.25rem,3.2vw,1.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--petrol)}
+  .fe-diag .q-eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cem-lien);font-weight:700;margin-bottom:8px}
+  .fe-diag .q-question{font-size:clamp(1.25rem,3.2vw,1.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--cem-titre)}
   .fe-diag .q-hint{color:var(--ink-soft);font-size:.92rem;margin-top:8px}
 
   .fe-diag .q-opts{display:grid;gap:11px;margin-top:22px}
   .fe-diag .q-opt{display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:15px 16px;font-family:inherit;color:var(--ink);font-size:1rem;transition:transform .15s,border-color .15s,box-shadow .15s}
-  .fe-diag .q-opt:hover{transform:translateY(-2px);border-color:var(--amber);box-shadow:var(--shadow)}
+  .fe-diag .q-opt:hover{transform:translateY(-2px);border-color:var(--cem-lien);box-shadow:var(--shadow)}
   .fe-diag .q-opt .mk{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;transition:all .15s;font-size:.8rem}
   .fe-diag .q-opt .mk.round{border-radius:50%}
-  .fe-diag .q-opt[aria-pressed="true"]{border-color:var(--petrol);background:#fff}
-  .fe-diag .q-opt[aria-pressed="true"] .mk{background:var(--petrol);border-color:var(--petrol);color:#fff}
+  .fe-diag .q-opt[aria-pressed="true"]{border-color:var(--outil-encre,#0b1d3a);background:var(--card)}
+  .fe-diag .q-opt[aria-pressed="true"] .mk{background:var(--azur-plein,var(--petrol));border-color:var(--azur-plein,var(--petrol));color:#fff}
   .fe-diag .q-opt .tx b{display:block;font-weight:600}
   .fe-diag .q-opt .tx small{color:var(--ink-soft);font-size:.82rem}
 
   .fe-diag .q-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px}
   .fe-diag .q-back{background:none;border:none;color:var(--ink-soft);font-family:inherit;font-size:.92rem;cursor:pointer;padding:8px 4px;font-weight:500}
-  .fe-diag .q-back:hover{color:var(--petrol)}
+  .fe-diag .q-back:hover{color:var(--cem-titre)}
   .fe-diag .q-back[disabled]{opacity:.3;cursor:default}
   .fe-diag .q-next{background:var(--amber);color:#fff;border:none;font-family:inherit;font-weight:700;font-size:1rem;padding:13px 28px;border-radius:999px;cursor:pointer;transition:transform .15s,box-shadow .15s,opacity .15s}
   .fe-diag .q-next:hover{transform:translateY(-2px);box-shadow:0 14px 28px -14px rgba(4,82,158,.7)}
@@ -93,45 +93,45 @@
   .fe-diag .q-verdict.recv{background:rgba(201,138,58,.12);border:1.5px solid rgba(201,138,58,.45)}
   .fe-diag .q-verdict.out{background:rgba(180,69,47,.08);border:1.5px solid rgba(180,69,47,.35)}
   .fe-diag .q-verdict .ic{font-size:1.6rem;flex:none;line-height:1.2}
-  .fe-diag .q-verdict h2{font-size:clamp(1.2rem,3vw,1.5rem);font-weight:700;letter-spacing:-.02em;color:var(--petrol)}
+  .fe-diag .q-verdict h2{font-size:clamp(1.2rem,3vw,1.5rem);font-weight:700;letter-spacing:-.02em;color:var(--cem-titre)}
   .fe-diag .q-verdict p{color:var(--ink-soft);margin-top:6px;font-size:.95rem}
 
   .fe-diag .q-dates{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:16px}
   .fe-diag .q-date{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px}
   .fe-diag .q-date .lbl{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:3px 9px;border-radius:6px;display:inline-block}
   .fe-diag .q-date.recv .lbl{background:rgba(46,125,91,.14);color:var(--green)}
-  .fe-diag .q-date.emit .lbl{background:rgba(4,82,158,.16);color:var(--amber)}
-  .fe-diag .q-date .when{font-family:var(--display);font-size:1.4rem;font-weight:700;margin-top:10px;line-height:1;letter-spacing:-.02em;color:var(--petrol)}
+  .fe-diag .q-date.emit .lbl{background:rgba(4,82,158,.16);color:var(--cem-lien)}
+  .fe-diag .q-date .when{font-family:var(--display);font-size:1.4rem;font-weight:700;margin-top:10px;line-height:1;letter-spacing:-.02em;color:var(--cem-titre)}
   .fe-diag .q-date p{font-size:.88rem;color:var(--ink-soft);margin-top:8px}
 
   .fe-diag .q-block{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
-  .fe-diag .q-block h3{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:6px;color:var(--petrol)}
+  .fe-diag .q-block h3{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:6px;color:var(--cem-titre)}
   .fe-diag .q-block p{font-size:.92rem;color:var(--ink-soft)}
   .fe-diag .q-block .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   .fe-diag .q-chip{font-size:.82rem;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 13px}
-  .fe-diag .q-chip.on{background:var(--petrol);color:#fff;border-color:var(--petrol)}
+  .fe-diag .q-chip.on{background:var(--azur-plein,var(--petrol));color:#fff;border-color:var(--azur-plein,var(--petrol))}
   .fe-diag .q-chip.off{opacity:.45;text-decoration:line-through}
 
   .fe-diag .q-todo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
   .fe-diag .q-todo h3{font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin-bottom:14px}
   .fe-diag .q-todo ul{list-style:none;display:grid;gap:10px;padding:0;margin:0}
   .fe-diag .q-todo li{display:flex;gap:12px;align-items:flex-start;font-size:.93rem}
-  .fe-diag .q-todo .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--petrol);color:#fff;font-size:.72rem;font-weight:700;display:grid;place-items:center;margin-top:1px}
+  .fe-diag .q-todo .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--azur-plein,var(--petrol));color:#fff;font-size:.72rem;font-weight:700;display:grid;place-items:center;margin-top:1px}
 
-  .fe-diag .q-mini{font-size:.88rem;color:var(--ink-soft);background:rgba(11,29,58,.06);border:1px dashed var(--petrol);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+  .fe-diag .q-mini{font-size:.88rem;color:var(--ink-soft);background:rgba(11,29,58,.06);border:1px dashed var(--outil-trait,#0b1d3a);border-radius:12px;padding:14px 16px;margin-bottom:14px}
   .fe-diag .q-mini b{color:var(--ink)}
 
-  .fe-diag .q-cta{background:linear-gradient(150deg,var(--petrol),var(--petrol-deep));border-radius:18px;padding:26px;color:#fff;text-align:center;margin:18px 0 14px}
+  .fe-diag .q-cta{background:linear-gradient(150deg,var(--cem-nuit),var(--petrol-deep));border-radius:18px;padding:26px;color:#fff;text-align:center;margin:18px 0 14px}
   .fe-diag .q-cta h3{font-family:var(--display);font-size:1.25rem;font-weight:700;letter-spacing:-.02em;color:#fff}
   .fe-diag .q-cta p{color:rgba(255,255,255,.8);font-size:.92rem;margin:8px auto 18px;max-width:46ch}
   .fe-diag .q-btn{display:inline-block;background:var(--amber);color:#fff;font-weight:700;text-decoration:none;padding:12px 26px;border-radius:999px;font-size:.98rem;transition:transform .15s}
   .fe-diag .q-btn:hover{transform:translateY(-2px);color:#fff}
 
   .fe-diag .q-restart{margin-top:6px;display:inline-flex;align-items:center;gap:8px;background:none;border:1.5px solid var(--line);color:var(--ink);font-family:inherit;font-weight:600;padding:11px 22px;border-radius:999px;cursor:pointer;transition:border-color .15s}
-  .fe-diag .q-restart:hover{border-color:var(--petrol)}
+  .fe-diag .q-restart:hover{border-color:var(--cem-titre)}
 
   .fe-diag .q-foot{margin-top:24px;font-size:.78rem;color:var(--ink-soft);text-align:center;line-height:1.6}
-  .fe-diag .q-foot a{color:var(--amber)}
+  .fe-diag .q-foot a{color:var(--cem-lien)}
 
   /* ===== Hero illustré spécifique (validation de facture à l'écran) ===== */
   /* Mobile : recadrage portrait */
@@ -152,9 +152,32 @@
 </head>
 <body>
 <a href="#main" class="skip-link">Aller au contenu</a>
-<header class="cem-nav"><div class="wrap cem-nav-inner"><a href="/" class="cem-logo" aria-label="Accueil CEM"><img src="/images/logo-cem.svg" alt="CEM" width="42" height="33"><span class="cem-logo-tag">Audit &amp; expertise comptable</span></a><nav class="cem-nav-links" id="cem-nav-menu" aria-label="Navigation principale"><a href="/" class="cem-nav-home">Accueil</a><a href="/#services">Missions</a><a href="/les-comites-sociaux-et-economiques-cse">CSE</a><a href="/blog">Blog</a><span class="cem-nav-dd"><button type="button" class="cem-nav-dd-btn" aria-haspopup="true">Outils</button><span class="cem-nav-dd-menu"><a href="/outils/simulateur-lmnp">Simulateur LMNP</a><a href="/outils/diagnostic-facturation-electronique">Facturation électronique</a></span></span><a href="/#contact" class="cta">Contact</a><span class="cem-nav-socials"><a href="https://www.facebook.com/conseilexpertisemanagement" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 0 10.5 21.88v-6.99H7.9V12h2.6V9.8c0-2.57 1.52-3.99 3.87-3.99 1.12 0 2.3.2 2.3.2v2.53h-1.3c-1.27 0-1.67.79-1.67 1.6V12h2.84l-.45 2.89H13.7v6.99A10 10 0 0 0 22 12z"/></svg></a>
+<header class="cem-nav"><div class="wrap cem-nav-inner"><a href="/" class="cem-logo" aria-label="Accueil CEM"><img src="/images/logo-blanc-cem.svg" alt="CEM" width="42" height="33"><span class="cem-logo-tag">Audit &amp; expertise comptable</span></a><nav class="cem-nav-links" id="cem-nav-menu" aria-label="Navigation principale"><a href="/" class="cem-nav-home">Accueil</a><a href="/#services">Missions</a><a href="/les-comites-sociaux-et-economiques-cse">CSE</a><a href="/blog">Blog</a><span class="cem-nav-dd"><button type="button" class="cem-nav-dd-btn" aria-haspopup="true">Outils</button><span class="cem-nav-dd-menu"><a href="/outils/simulateur-lmnp">Simulateur LMNP</a><a href="/outils/diagnostic-facturation-electronique">Facturation électronique</a></span></span><a href="/#contact" class="cta">Contact</a><span class="cem-nav-socials"><a href="https://www.facebook.com/conseilexpertisemanagement" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 0 10.5 21.88v-6.99H7.9V12h2.6V9.8c0-2.57 1.52-3.99 3.87-3.99 1.12 0 2.3.2 2.3.2v2.53h-1.3c-1.27 0-1.67.79-1.67 1.6V12h2.84l-.45 2.89H13.7v6.99A10 10 0 0 0 22 12z"/></svg></a>
         <a href="https://www.instagram.com/cem.expertise.comptable/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.43.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.43.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.43-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.43-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16m0-2.16C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.71-2.13 1.38C1.34 2.68.93 3.35.63 4.14c-.3.76-.5 1.64-.56 2.91C.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.71 1.46 1.38 2.13.67.67 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.79-.3 1.46-.71 2.13-1.38.67-.67 1.08-1.34 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.79-.71-1.46-1.38-2.13C21.32 1.34 20.65.93 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm6.41-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg></a>
-        <a href="https://www.linkedin.com/company/cem-expertcomptable" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 2.07-2.07 2.07 2.07 0 0 1-2.07 2.07zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a></span></nav><button class="cem-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="cem-nav-menu"><span></span><span></span><span></span></button></div><script>(function(){var n=document.currentScript.closest('.cem-nav');if(!n)return;var b=n.querySelector('.cem-burger');if(!b)return;function close(){n.classList.remove('open');b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});n.querySelectorAll('.cem-nav-links a').forEach(function(a){a.addEventListener('click',close);});document.addEventListener('click',function(e){if(!n.contains(e.target))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script></header>
+        <a href="https://www.linkedin.com/company/cem-expertcomptable" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 2.07-2.07 2.07 2.07 0 0 1-2.07 2.07zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a></span></nav><button type="button" class="theme-toggle" aria-label="Passer en mode sombre" data-label-sombre="Passer en mode sombre" data-label-clair="Passer en mode clair">
+  <svg class="icone-lune" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+  <svg class="icone-soleil" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+</button><button class="cem-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="cem-nav-menu"><span></span><span></span><span></span></button></div><script>(function () {
+  var b = document.querySelector('.theme-toggle'); if (!b) return;
+  var mq = window.matchMedia('(prefers-color-scheme: dark)'), html = document.documentElement;
+  var sys = function () { return mq.matches ? 'dark' : 'light'; };
+  var eff = function () { return html.dataset.theme || sys(); };
+  var maj = function () {
+    var sombre = eff() === 'dark';
+    b.querySelector('.icone-soleil').style.display = sombre ? '' : 'none';
+    b.querySelector('.icone-lune').style.display = sombre ? 'none' : '';
+    b.setAttribute('aria-label', sombre ? b.dataset.labelClair : b.dataset.labelSombre);
+  };
+  b.addEventListener('click', function () {
+    var s = eff() === 'dark' ? 'light' : 'dark';
+    try {
+      if (s === sys()) { delete html.dataset.theme; localStorage.removeItem('theme'); }
+      else { html.dataset.theme = s; localStorage.setItem('theme', s); }
+    } catch (e) { html.dataset.theme = s; }
+    maj();
+  });
+  mq.addEventListener('change', maj); maj();
+})();</script><script>(function(){var n=document.currentScript.closest('.cem-nav');if(!n)return;var b=n.querySelector('.cem-burger');if(!b)return;function close(){n.classList.remove('open');b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});n.querySelectorAll('.cem-nav-links a').forEach(function(a){a.addEventListener('click',close);});document.addEventListener('click',function(e){if(!n.contains(e.target))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});})();</script></header>
 
 <main id="main">
   <section class="cem-hero">

@@ -1,10 +1,11 @@
 /* ============================================================
    Accueil CEM — reconstruction fidèle du design Muse en responsive
    Identité conservée : blanc, cartes bleues #25519B, cartes blanches
-   ombrées, SF Pro, photos Agde/Paris en bandeaux pleine largeur.
+   ombrées, Inter, photos Agde/Paris en bandeaux pleine largeur.
    ============================================================ */
-:root {
-  --acc-bleu: #25519B;
+:where(:root) {
+  --acc-accent: #25519B;
+  --acc-bleu: var(--cem-bande);
   --acc-encre: #1D1D1F;
   --acc-gris: #7F7F7F;
   --acc-gris2: #96979A;
@@ -36,7 +37,7 @@
 .acc-hero .acc-services li { color: #fff; font-size: clamp(.98rem, 1.35vw, 1.19rem); line-height: 1.55; font-weight: 400; }
 
 /* ---------- Sections génériques ---------- */
-.acc-section { padding: clamp(56px, 8vw, 100px) 0; background: #fff; position: relative; }
+.acc-section { padding: clamp(56px, 8vw, 100px) 0; background: var(--cem-bg); position: relative; }
 .acc-h2 {
   margin: 0 0 34px; color: var(--acc-encre); font-weight: 600;
   font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1.3;
@@ -44,7 +45,7 @@
 
 /* ---------- Carte horaires ---------- */
 .acc-horaires {
-  background: #fff; border-radius: var(--acc-r); box-shadow: var(--acc-ombre);
+  background: var(--cem-carte); border-radius: var(--acc-r); box-shadow: var(--acc-ombre);
   padding: 40px; text-align: center;
   font-size: clamp(1.02rem, 1.4vw, 1.19rem); line-height: 1.35; color: var(--acc-gris);
 }
@@ -61,7 +62,7 @@
 .acc-fondateur .acc-photo {
   position: absolute; top: -70px; left: clamp(16px, 5vw, 47px);
   width: 168px; height: 168px; border-radius: 50%;
-  border: 6px solid #fff; object-fit: cover;
+  border: 6px solid var(--cem-bg); object-fit: cover;
   box-shadow: var(--acc-ombre);
 }
 .acc-fondateur .acc-nom {
@@ -87,7 +88,7 @@
 .acc-cabinet-texte li { color: var(--acc-encre); font-size: 1.19rem; line-height: 1.6; }
 .acc-cabinet-droite .acc-lead { color: var(--acc-gris2); font-size: 1.19rem; line-height: 1.32; text-align: justify; margin: 0 0 24px; }
 .acc-carte-carte {
-  background: #fff; border-radius: var(--acc-r); box-shadow: var(--acc-ombre);
+  background: var(--cem-carte); border-radius: var(--acc-r); box-shadow: var(--acc-ombre);
   overflow: hidden; min-height: 420px; position: relative;
 }
 .acc-carte-carte iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -96,27 +97,27 @@
 .acc-missions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 40px); position: relative; z-index: 2; }
 .acc-missions-grid .acc-col-droite { margin-top: 72px; }
 .acc-mission {
-  background: #fff; border-radius: var(--acc-r); box-shadow: var(--acc-ombre);
+  background: var(--cem-carte); border-radius: var(--acc-r); box-shadow: var(--acc-ombre);
   padding: clamp(26px, 4vw, 40px); margin-bottom: clamp(24px, 4vw, 40px);
 }
 .acc-mission:last-child { margin-bottom: 0; }
 .acc-mission .acc-mtitre {
   display: flex; align-items: center; gap: 10px; margin: 0 0 18px;
-  color: var(--acc-bleu); font-weight: 700; font-size: 1.25rem;
+  color: var(--acc-accent); font-weight: 700; font-size: 1.25rem;
 }
-.acc-mission .acc-mtitre img { width: 22px; height: 22px; flex: 0 0 auto; }
+.acc-mission .acc-mtitre img { filter: var(--cem-icone); width: 22px; height: 22px; flex: 0 0 auto; }
 .acc-mission p { color: var(--acc-gris); font-size: 1.19rem; line-height: 1.32; text-align: justify; font-weight: 300; margin: 0 0 16px; }
 .acc-mission p.acc-mission-but { color: var(--acc-encre); margin-bottom: 0; }
 
 /* Bandeau photo Agde derrière le bas des missions */
 .acc-agde {
   margin-top: -300px; padding-top: 360px; padding-bottom: 80px;
-  background: url('/images/photo-agde-cem.webp') center center / cover no-repeat;
+  background: linear-gradient(var(--cem-voile), var(--cem-voile)), url('/images/photo-agde-cem.webp') center center / cover no-repeat;
   position: relative; z-index: 1;
 }
 .acc-agde::before {
   content: ""; position: absolute; left: 0; right: 0; top: 0; height: 65%;
-  background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0) 100%);
+  background: linear-gradient(180deg, var(--cem-bg) 0%, transparent 100%);
   pointer-events: none;
 }
 #services { scroll-margin-top: 90px; }
@@ -130,18 +131,18 @@
 .acc-contact { position: relative; overflow: hidden; padding-bottom: 0; }
 .acc-contact .acc-paris {
   position: absolute; left: 0; right: 0; bottom: 0; height: 62%;
-  background: url('/images/paris-cem.webp') center bottom / cover no-repeat;
+  background: linear-gradient(var(--cem-voile), var(--cem-voile)), url('/images/paris-cem.webp') center bottom / cover no-repeat;
 }
 .acc-contact .acc-paris::before {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, #fff 12%, rgba(255,255,255,0) 60%);
+  background: linear-gradient(180deg, var(--cem-bg) 12%, transparent 60%);
 }
 .acc-contact .acc-wrap { position: relative; z-index: 2; padding-bottom: clamp(56px, 8vw, 100px); }
 .acc-contact-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 4vw, 44px); align-items: start; }
 .acc-form { min-height: 640px; position: relative; }
 .acc-form iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .acc-insta {
-  background: #fff; border-radius: var(--acc-r); box-shadow: var(--acc-ombre);
+  background: var(--cem-carte); border-radius: var(--acc-r); box-shadow: var(--acc-ombre);
   overflow: hidden; min-height: 620px; position: relative;
 }
 .acc-insta iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -179,7 +180,7 @@
 @media (prefers-reduced-motion: reduce) { .acc-scroll::after { animation: none; } }
 
 /* Fond doux des cartes widgets pendant le chargement */
-.acc-carte-carte, .acc-insta { background: #f4f6fb; }
+.acc-carte-carte, .acc-insta { background: var(--cem-bg-2); }
 .acc-form { background: transparent; }
 
 /* Avis : plus d'air sur mobile (le texte s'enroule) */
@@ -212,7 +213,7 @@
 .acc-bandeau-kicker { display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; font-weight: 700; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; }
 .acc-bandeau-txt { flex: 1 1 auto; font-size: 1.02rem; line-height: 1.4; }
 .acc-bandeau-txt strong { font-weight: 700; }
-.acc-bandeau-btn { flex: 0 0 auto; background: #fff; color: var(--acc-bleu); font-weight: 700; font-size: .95rem; padding: 10px 18px; border-radius: 999px; white-space: nowrap; transition: transform .25s var(--cem-ease); }
+.acc-bandeau-btn { flex: 0 0 auto; background: #fff; color: #25519B; font-weight: 700; font-size: .95rem; padding: 10px 18px; border-radius: 999px; white-space: nowrap; transition: transform .25s var(--cem-ease); }
 .acc-bandeau-recrute:hover .acc-bandeau-btn { transform: translateX(3px); }
 @media (max-width: 760px) {
   .acc-bandeau-inner { flex-wrap: wrap; gap: 10px 16px; }

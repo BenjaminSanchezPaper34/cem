@@ -102,7 +102,7 @@ TEMPLATE = '''<!DOCTYPE html>
 <title>{titre_esc} | CEM</title>
 <meta name="description" content="{desc_esc}">
 <link rel="canonical" content-type="text/html" href="{url}">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><meta name="robots" content="index, follow, max-image-preview:large"><link rel="shortcut icon" href="/images/a-gabarit-favicon.ico"><link rel="icon" type="image/svg+xml" href="/images/favicon.svg"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0b1d3a"><link rel="stylesheet" href="/css/sub.css"><link rel="stylesheet" href="/css/premium.css"><script src="/scripts/premium.js" defer></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>try{{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}}catch(e){{}}</script><link rel="preload" as="font" type="font/woff2" href="/fonts/inter-latin-variable.woff2" crossorigin><meta name="robots" content="index, follow, max-image-preview:large"><link rel="shortcut icon" href="/images/a-gabarit-favicon.ico"><link rel="icon" type="image/svg+xml" href="/images/favicon.svg"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0b1d3a"><link rel="stylesheet" href="/css/sub.css"><link rel="stylesheet" href="/css/premium.css"><script src="/scripts/premium.js" defer></script>
 <meta property="og:title" content="{titre_esc} | CEM">
 <meta property="og:description" content="{desc_esc}">
 <meta property="og:type" content="article">
